@@ -293,6 +293,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
     <div class="sub"><div class="bar" style="margin-bottom:10px"><i id="stBar" style="width:0"></i></div><a class="btn pri" id="stGet" href="shortcuts://run-shortcut?name=Stappen%20naar%20Thaigym" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-bottom:10px;min-height:50px"><svg class="i" viewBox="0 0 24 24"><path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM6 16h4l-.5 3a1.5 1.5 0 0 1-3 0zM16 8c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/></svg>Stappen ophalen van iPhone</a>
       <p class="mute small" id="stHint" style="margin:-2px 0 10px">Kijk in de app <b>Gezondheid</b> (iPhone) of <b>Samsung Health</b> / <b>Google Fit</b> (Android) en vul het aantal hier in. Vanaf half januari, in de app uit de App Store en Google Play, gaat dit vanzelf.</p>
       <form class="wform" id="stForm"><input id="stIn" type="number" min="0" max="100000" step="100" inputmode="numeric" placeholder="Aantal stappen vandaag" aria-label="Stappen"><button class="pri" type="submit">Opslaan</button></form>
+      <div id="stAuto"></div>
       <details id="scGuide" style="margin:12px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Stappen automatisch ophalen instellen</summary><div class="in" style="font-size:14px;color:#d4d4cd">
       <p style="margin:0 0 12px">Eén keer instellen, ongeveer 1 minuut. Daarna komen je stappen van je iPhone en Apple Watch elke avond vanzelf in de app.</p>
       <div class="scs"><span class="rn">1</span><div><b>Voeg de opdracht toe</b>
@@ -714,7 +715,7 @@ async function renderGroup(){renderSocial();try{renderFeed()}catch(e){console.er
   if(S.isAdmin&&S.mode==='db')a+=accessCard();
   if(S.isAdmin)a+=`<div class="card"><h3>Beheer</h3><p class="mute small">Alleen de beheerder ziet dit. Dag 1 begint om 00.00 uur.</p><label class="f" style="margin-top:10px">Startdatum challenge<input type="date" id="startIn" value="${esc(S.start)}"></label>
   <label class="f" style="margin-top:12px">Prijs voor het winnende team<input id="prizeIn" type="text" maxlength="120" placeholder="Bijv. een gratis maand trainen of een Thaigym-shirt" value="${esc(S.prize||'')}"></label>
-  <label class="f" style="margin-top:12px">iCloud-link van de opdracht “Stappen naar Thaigym”<input id="scIn" type="url" placeholder="https://www.icloud.com/shortcuts/…" value="${esc(S.shortcut||'')}"></label>
+  <label class="f" style="margin-top:12px">iCloud-link van de opdracht “Thaigym stappen”<input id="scIn" type="url" placeholder="https://www.icloud.com/shortcuts/…" value="${esc(S.shortcut||'')}"></label>
   <p class="mute small" style="margin-top:6px">Maak de opdracht één keer op je eigen iPhone. Houd hem ingedrukt in Opdrachten → Deel → <b>Kopieer iCloud-link</b> en plak hem hier. Alle leden krijgen dan de knop “Opdracht toevoegen”.</p>
   <div class="grid2" style="margin-top:12px"><label class="f">Groepsdoel<select id="goalType">${Object.entries(GT).map(([k,v])=>`<option value="${k}" ${S.goal.type===k?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="f">Aantal<input id="goalTarget" type="number" min="1" value="${+S.goal.target||''}"></label></div></div>`;
   if(!$('#admin').contains(document.activeElement))$('#admin').innerHTML=a}
@@ -1144,7 +1145,7 @@ function applySteps(){if(pendSteps==null||S.ro)return;S.me.days[TODAY]=S.me.days
 addEventListener('hashchange',()=>{readStepsHash();applySteps()});
 function stBase(){let u='';try{u=location.href.split('#')[0]}catch(e){}return /^https:/.test(u)?u:(typeof APP==='string'?APP.split('#')[0]:'')}
 $('#stUrl').textContent=stBase()+'#stappen-';
-function renderSC(){const ok=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'');$('#scHas').hidden=!ok;$('#scNone').hidden=ok;if(ok)$('#scLink').href=S.shortcut;
+function renderSC(){try{renderStAuto()}catch(e){}const ok=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'');$('#scHas').hidden=!ok;$('#scNone').hidden=ok;if(ok)$('#scLink').href=S.shortcut;
   const used=Object.values(S.me.days).some(d=>+d.steps>0);}
 renderSC();
 {const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1155,6 +1156,24 @@ readStepsHash();
 /* ---------- start ---------- */
 const local=lsGet('tg75');if(local){S.me=local.me||S.me;S.goals=local.goals||S.goals;S.start=local.start||S.start;S.prof=local.prof||{};S.weights=local.weights||[];if(local.soc)S.soc=local.soc;if(local.goal&&GT[local.goal.type])S.goal=local.goal;if(local.shortcut)S.shortcut=local.shortcut;if(local.prize)S.prize=local.prize;if(local.notes)S.notes=local.notes}
 route(pendSteps!=null?'vandaag':undefined);renderGoals();renderProfForm();renderAll();
+
+/* ---------- stappen automatisch (iPhone Opdrachten → database) ---------- */
+const SC_NAME='Thaigym stappen';
+function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function renderStAuto(){const el=$('#stAuto');if(!el)return;if(!isIOS()||S.mode!=='db'||!S.uid){el.innerHTML='';return}
+  const link=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'')?S.shortcut:'',done=!!lsGet('tg75sc'),run='shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME),wasOpen=$('#stAutoD')&&$('#stAutoD').open;
+  const btn=(href,txt,pri,id)=>`<a class="btn${pri?' pri':''}" ${id?`id="${id}"`:''} href="${esc(href)}" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;min-height:48px;margin-top:8px">${txt}</a>`;
+  el.innerHTML=(done&&link?btn(run,ic('steps')+'Stappen nu ophalen',true,'scRun0'):'')+
+  `<details id="stAutoD" style="margin:12px 0 0;box-shadow:none;background:var(--s2)"${wasOpen||(!done&&link)?' open':''}><summary style="padding:12px 14px;font-size:14px">${done?'Automatisch ophalen: uitleg':'Stappen automatisch ophalen (iPhone)'}</summary><div class="in" style="font-size:14px;color:#d4d4cd">`+
+  (link?`<p style="margin:0 0 6px">Eén keer instellen, daarna komen je stappen van iPhone en Apple Watch vanzelf binnen.</p>
+  <div class="scs"><span class="rn">1</span><div><b>Kopieer je persoonlijke code</b><p>Deze code is alleen voor jou. Deel hem niet.</p><button type="button" id="cpTok" style="width:100%;margin-top:8px">Kopieer mijn code</button>${S.stTok?`<p class="mute small" style="margin-top:6px;word-break:break-all">${esc(S.stTok)}</p>`:''}</div></div>
+  <div class="scs"><span class="rn">2</span><div><b>Installeer de opdracht</b><p>Kies <b>Voeg opdracht toe</b> en plak je code als erom gevraagd wordt.</p>${btn(link,'Opdracht installeren',true,'scInst')}</div></div>
+  <div class="scs"><span class="rn">3</span><div><b>Haal je stappen op</b><p>Sta toegang tot Gezondheid toe. Kom daarna terug naar deze app: je stappen staan er binnen een paar seconden.</p>${btn(run,'Stappen nu ophalen',false,'scRun1')}</div></div>
+  <div class="scs"><span class="rn">4</span><div><b>Elke avond vanzelf</b><ol style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px"><li>Open <b>Opdrachten</b> → <b>Automatisering</b> → <b>+</b>.</li><li>Kies <b>Tijdstip</b>: <b>21:00</b>, <b>Dagelijks</b>, <b>Voer direct uit</b>.</li><li>Kies de opdracht <b>${SC_NAME}</b> en tik op <b>Gereed</b>.</li></ol></div></div>`
+  :`<p style="margin:0">De trainer zet dit binnenkort klaar. Tot die tijd vul je je stappen hierboven zelf in.</p>`)+`</div></details>`}
+document.addEventListener('click',e=>{const t=e.target.closest('#cpTok,#scInst,#scRun0,#scRun1');if(!t)return;
+  if(t.id==='cpTok'){if(!S.stTok){t.textContent='Even geduld, probeer het zo opnieuw';return}navigator.clipboard.writeText(S.stTok).then(()=>{t.textContent='Gekopieerd ✓'},()=>{t.textContent='Kopiëren lukte niet: houd de code hieronder ingedrukt'});return}
+  lsSet('tg75sc',1)});
 
 /* ---------- verbinding met de database (Supabase) ---------- */
 const SB_URL='https://srafboosngthzmsrygla.supabase.co',SB_KEY='sb_publishable_MquuuEZt1fZFBO-uVm9L8g_15-cuFeh';
@@ -1168,17 +1187,23 @@ async function loadMine(){
     if(x.kudos&&typeof x.kudos==='object')S.kudos=JSON.parse(JSON.stringify(x.kudos));S.soc={team:['rood','blauw'].includes(x.team)?x.team:'',buddy:String(x.buddy||'')}}
   const pd=p.data&&p.data.data;if(pd&&Object.keys(pd).length){if(Array.isArray(pd.list))S.goals=pd.list.map(y=>({t:String(y.t||''),done:!!y.done,share:!!y.share}));if(pd.prof&&typeof pd.prof==='object')S.prof=JSON.parse(JSON.stringify(pd.prof));if(Array.isArray(pd.weights))S.weights=pd.weights.map(w=>({...w}));if(pd.notes&&typeof pd.notes==='object')S.notes={...pd.notes}}
   if(!S.prof.name&&m.data&&m.data.name)S.prof.name=m.data.name;
-  if(st.data)applySettings(st.data.data)}
+  if(st.data)applySettings(st.data.data);
+  if(isIOS()){try{const t=await sb.rpc('my_steps_token');if(!t.error)S.stTok=t.data}catch(e){}}}
 async function loadGroup(force){
   if(!sb||(!allowed()&&!S.isAdmin))return;
   const [mr,st]=await Promise.all([sb.from('members').select('id,name,status,joined,pub'),sb.from('settings').select('data').eq('id',1).maybeSingle()]);
   if(!mr.error){S.allMembers=(mr.data||[]).map(mapMember);S.members=filterMembers();kudosToast()}
+  let myCh=0;try{const ms=await sb.from('member_steps').select('member_id,day,steps').gte('day',add(TODAY,-120));
+    if(!ms.error&&ms.data)for(const r of ms.data){const n=+r.steps||0;
+      if(r.member_id===S.uid){const d=S.me.days[r.day];if(!d||!(+d.steps>=n)){S.me.days[r.day]=d||{w:[]};S.me.days[r.day].steps=n;if(r.day===TODAY)myCh=n;else myCh=myCh||-1}}
+      else{const m=(S.allMembers||[]).find(x=>x.id===r.member_id);if(m){const d=m.days[r.day]=m.days[r.day]||{w:[]};if(!(+d.steps>=n))d.steps=n}}}}catch(e){}
+  if(myCh){save();if(myCh>0)toast(`<span class="ico" style="width:44px;height:44px">${ic('steps')}</span><div><b>Stappen bijgewerkt</b><br><span style="font-size:14px">${nl(myCh)} stappen vandaag</span></div>`)}
   const setChanged=st.data?applySettings(st.data.data):false;
   if(S.isAdmin){const [dv,ct,ad,sp]=await Promise.all([sb.from('devices').select('uid,member_id,name,birthdate,phone,status,requested_at'),sb.from('member_contact').select('member_id,birthdate,phone'),sb.from('admins').select('uid'),sb.from('settings_private').select('code').eq('id',1).maybeSingle()]);
     S.devs=dv.data||[];S.contacts=Object.fromEntries((ct.data||[]).map(c=>[c.member_id,c]));S.adminUids=(ad.data||[]).map(a=>a.uid);if(sp.data&&document.activeElement!==$('#codeIn'))S.access.code=sp.data.code||'';
     const n=S.devs.filter(d=>d.status==='pending').length;if(n>lastPend&&n>0&&lastPend>=0)toast(`<div><b>${n} nieuwe aanmelding${n>1?'en':''}</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);
     setBadge(n);if(lastPend<0&&n)toast(`<div><b>${n} aanmelding${n>1?'en':''} wacht${n>1?'en':''} op jou</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);lastPend=n}
-  if(setChanged)renderAll();else renderGroup()}
+  if(setChanged||myCh)renderAll();else renderGroup()}
 async function tick(){if(document.hidden||S.mode!=='db'||!sb)return;const was=allowed();
   try{await refreshMe();if(allowed()&&!was){await loadMine();renderGoals();renderProfForm();renderAll()}if(allowed()||S.isAdmin)await loadGroup()}catch(e){}
   renderGate()}
