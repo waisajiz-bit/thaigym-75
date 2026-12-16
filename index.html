@@ -290,8 +290,8 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
     <div class="row" id="saunaRow"></div>
     <div class="row"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM6 16h4l-.5 3a1.5 1.5 0 0 1-3 0zM16 8c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/></svg></span><div class="t"><b>Stappen</b><span id="stStat">Doel 10.000 per dag</span></div><span class="ck" id="stCk"></span></div>
     <div class="sub"><div class="bar" style="margin-bottom:10px"><i id="stBar" style="width:0"></i></div><a class="btn pri" id="stGet" href="shortcuts://run-shortcut?name=Stappen%20naar%20Thaigym" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-bottom:10px;min-height:50px"><svg class="i" viewBox="0 0 24 24"><path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM6 16h4l-.5 3a1.5 1.5 0 0 1-3 0zM16 8c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/></svg>Stappen ophalen van iPhone</a>
-      <p class="mute small" id="stHint" style="margin:-2px 0 10px;text-align:center">Eén keer instellen, zie hieronder. Of vul ze zelf in:</p>
-      <form class="wform" id="stForm"><input id="stIn" type="number" min="0" max="100000" step="100" inputmode="numeric" placeholder="Aantal stappen" aria-label="Stappen"><button class="pri" type="submit">Opslaan</button></form>
+      <p class="mute small" id="stHint" style="margin:-2px 0 10px">Kijk in de app <b>Gezondheid</b> (iPhone) of <b>Samsung Health</b> / <b>Google Fit</b> (Android) en vul het aantal hier in. Vanaf half januari, in de app uit de App Store en Google Play, gaat dit vanzelf.</p>
+      <form class="wform" id="stForm"><input id="stIn" type="number" min="0" max="100000" step="100" inputmode="numeric" placeholder="Aantal stappen vandaag" aria-label="Stappen"><button class="pri" type="submit">Opslaan</button></form>
       <details id="scGuide" style="margin:12px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Stappen automatisch ophalen instellen</summary><div class="in" style="font-size:14px;color:#d4d4cd">
       <p style="margin:0 0 12px">Eén keer instellen, ongeveer 1 minuut. Daarna komen je stappen van je iPhone en Apple Watch elke avond vanzelf in de app.</p>
       <div class="scs"><span class="rn">1</span><div><b>Voeg de opdracht toe</b>
@@ -1144,10 +1144,10 @@ addEventListener('hashchange',()=>{readStepsHash();applySteps()});
 function stBase(){let u='';try{u=location.href.split('#')[0]}catch(e){}return /^https:/.test(u)?u:(typeof APP==='string'?APP.split('#')[0]:'')}
 $('#stUrl').textContent=stBase()+'#stappen-';
 function renderSC(){const ok=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'');$('#scHas').hidden=!ok;$('#scNone').hidden=ok;if(ok)$('#scLink').href=S.shortcut;
-  const used=Object.values(S.me.days).some(d=>+d.steps>0);if(!used&&/iPhone|iPad|iPod/.test(navigator.userAgent))$('#scGuide').open=true}
+  const used=Object.values(S.me.days).some(d=>+d.steps>0);}
 renderSC();
 {const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- if(!ios){$('#stGet').style.display='none';$('#stHint').textContent='Automatisch ophalen kan alleen op een iPhone. Vul je stappen hier in:'}
+ $('#stGet').style.display='none';$('#scGuide').hidden=true;
  $('#stGet').addEventListener('click',()=>{setTimeout(()=>{if(document.visibilityState==='visible')$('#stHint').innerHTML='Opende er niets? Stel eerst de opdracht “Stappen naar Thaigym” in, zie <b>Stappen automatisch ophalen instellen</b> hieronder.'},1800)})}
 $('#cpUrl').addEventListener('click',e=>{navigator.clipboard.writeText(stBase()+'#stappen-').then(()=>{e.target.textContent='Gekopieerd'},()=>{e.target.textContent='Kopiëren lukte niet, typ hem over'})});
 readStepsHash();
