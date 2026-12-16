@@ -938,7 +938,9 @@ function markNew(){const on=new Set();$$('#rules .ck').forEach((c,i)=>{if(c.clas
 const filterMembers=()=>(S.allMembers||[]).filter(m=>m.status==='ok');
 const allowed=()=>S.mode==='local'||!!S.uid;
 let wasGated=false,gateForm=false,gateKey='';
-async function refreshMe(){const r=await sb.rpc('whoami');if(r.error)throw r.error;const w=r.data||{};S.isAdmin=!!w.admin;S.dev=w.device||null;S.uid=w.member_id||null;return w}
+async function refreshMe(){const r=await sb.rpc('whoami');if(r.error)throw r.error;const w=r.data||{};S.isAdmin=!!w.admin;S.dev=w.device||null;S.uid=w.member_id||null;
+  if(!w.member_id&&!w.device&&!sessionStorage.getItem('tg75wiped')&&localStorage.getItem('tg75')){sessionStorage.setItem('tg75wiped','1');['tg75','tg75ph','tg75sc'].forEach(k=>localStorage.removeItem(k));location.reload()}
+  return w}
 async function saveSettings(){if(S.mode!=='db')return save();
   const a=await sb.from('settings').update({data:{start:S.start,goal:S.goal,shortcut:S.shortcut||'',prize:S.prize||''}}).eq('id',1);if(a.error)throw a.error;
   const b=await sb.from('settings_private').update({code:S.access.code||''}).eq('id',1);if(b.error)throw b.error}
