@@ -1161,19 +1161,19 @@ route(pendSteps!=null?'vandaag':undefined);renderGoals();renderProfForm();render
 const SC_NAME='Thaigym stappen';
 function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function renderStAuto(){const el=$('#stAuto');if(!el)return;if(!isIOS()||S.mode!=='db'||!S.uid){el.innerHTML='';return}
-  const link=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'')?S.shortcut:'',done=!!lsGet('tg75sc'),run='shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME),wasOpen=$('#stAutoD')&&$('#stAutoD').open;
-  const btn=(href,txt,pri,id)=>`<a class="btn${pri?' pri':''}" ${id?`id="${id}"`:''} href="${esc(href)}" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;min-height:48px;margin-top:8px">${txt}</a>`;
-  el.innerHTML=(done&&link?btn(run,ic('steps')+'Stappen nu ophalen',true,'scRun0'):'')+
-  `<details id="stAutoD" style="margin:12px 0 0;box-shadow:none;background:var(--s2)"${wasOpen||(!done&&link)?' open':''}><summary style="padding:12px 14px;font-size:14px">${done?'Automatisch ophalen: uitleg':'Stappen automatisch ophalen (iPhone)'}</summary><div class="in" style="font-size:14px;color:#d4d4cd">`+
-  (link?`<p style="margin:0 0 6px">Eén keer instellen, daarna komen je stappen van iPhone en Apple Watch vanzelf binnen.</p>
-  <div class="scs"><span class="rn">1</span><div><b>Kopieer je persoonlijke code</b><p>Deze code is alleen voor jou. Deel hem niet.</p><button type="button" id="cpTok" style="width:100%;margin-top:8px">Kopieer mijn code</button>${S.stTok?`<p class="mute small" style="margin-top:6px;word-break:break-all">${esc(S.stTok)}</p>`:''}</div></div>
-  <div class="scs"><span class="rn">2</span><div><b>Installeer de opdracht</b><p>Kies <b>Voeg opdracht toe</b> en plak je code als erom gevraagd wordt.</p>${btn(link,'Opdracht installeren',true,'scInst')}</div></div>
-  <div class="scs"><span class="rn">3</span><div><b>Haal je stappen op</b><p>Sta toegang tot Gezondheid toe. Kom daarna terug naar deze app: je stappen staan er binnen een paar seconden.</p>${btn(run,'Stappen nu ophalen',false,'scRun1')}</div></div>
-  <div class="scs"><span class="rn">4</span><div><b>Elke avond vanzelf</b><ol style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px"><li>Open <b>Opdrachten</b> → <b>Automatisering</b> → <b>+</b>.</li><li>Kies <b>Tijdstip</b>: <b>21:00</b>, <b>Dagelijks</b>, <b>Voer direct uit</b>.</li><li>Kies de opdracht <b>${SC_NAME}</b> en tik op <b>Gereed</b>.</li></ol></div></div>`
-  :`<p style="margin:0">De trainer zet dit binnenkort klaar. Tot die tijd vul je je stappen hierboven zelf in.</p>`)+`</div></details>`}
-document.addEventListener('click',e=>{const t=e.target.closest('#cpTok,#scInst,#scRun0,#scRun1');if(!t)return;
-  if(t.id==='cpTok'){if(!S.stTok){t.textContent='Even geduld, probeer het zo opnieuw';return}navigator.clipboard.writeText(S.stTok).then(()=>{t.textContent='Gekopieerd ✓'},()=>{t.textContent='Kopiëren lukte niet: houd de code hieronder ingedrukt'});return}
-  lsSet('tg75sc',1)});
+  const link=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'')?S.shortcut:'';
+  if(!link){el.innerHTML='';return}
+  const done=!!lsGet('tg75sc'),run=S.stTok?'shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME)+'&input=text&text='+encodeURIComponent(S.stTok):'#';
+  const btn=(href,txt,pri,id,blank)=>`<a class="btn${pri?' pri':''}" id="${id}" href="${esc(href)}"${blank?' target="_blank" rel="noopener"':''} style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;min-height:50px;margin-top:10px">${txt}</a>`;
+  if(done){el.innerHTML=btn(run,ic('steps')+'Stappen ophalen van iPhone',true,'scRun')+
+    `<details style="margin:12px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Elke avond vanzelf laten ophalen</summary><div class="in" style="font-size:14px;color:#d4d4cd"><ol style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Open <b>Opdrachten</b> → <b>Automatisering</b> → <b>+</b>.</li><li>Kies <b>Tijdstip</b>: <b>21:00</b>, <b>Dagelijks</b>, <b>Voer direct uit</b>.</li><li>Kies <b>${SC_NAME}</b> en tik op <b>Gereed</b>.</li></ol><p style="margin-top:8px">Werkt het niet meer? <button type="button" class="lnk" id="scReset">Opnieuw instellen</button></p></div></details>`;return}
+  el.innerHTML=`<div class="card" style="margin:12px 0 0;background:var(--s2);box-shadow:none"><b>Stappen automatisch ophalen</b><p class="mute small" style="margin:4px 0 0">Eén keer instellen. Daarna haal je je stappen van iPhone en Apple Watch op met één tik.</p>
+    <div class="scs" style="border:0"><span class="rn">1</span><div style="flex:1"><b>Installeer de opdracht</b><p>Kies daarna <b>Voeg opdracht toe</b> en kom terug.</p>${btn(link,'Opdracht installeren',false,'scInst',true)}</div></div>
+    <div class="scs"><span class="rn">2</span><div style="flex:1"><b>Haal je stappen op</b><p>Sta de eerste keer toegang tot Gezondheid toe en kom terug naar deze app.</p>${btn(run,ic('steps')+'Stappen ophalen',true,'scRun')}</div></div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('#scRun,#scReset');if(!t)return;
+  if(t.id==='scReset'){e.preventDefault();lsSet('tg75sc',0);renderStAuto();return}
+  if(!S.stTok){e.preventDefault();toast('<div><b>Even geduld</b><br><span style="font-size:14px">Probeer het over een paar seconden opnieuw.</span></div>',3000);return}
+  lsSet('tg75sc',1);setTimeout(renderStAuto,800)});
 
 /* ---------- verbinding met de database (Supabase) ---------- */
 const SB_URL='https://srafboosngthzmsrygla.supabase.co',SB_KEY='sb_publishable_MquuuEZt1fZFBO-uVm9L8g_15-cuFeh';
