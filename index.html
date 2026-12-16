@@ -943,7 +943,7 @@ function renderGate(){const g=$('#gate');
   else if(!gateForm&&st==='pending')h=`<div class="gico wait" style="margin-top:18px">${CLOCK}</div><h2 id="gateT">Bijna binnen${first?', '+first:''}!</h2><p>Je aanmelding is verstuurd. Zodra de trainer je toelaat, gaat de app vanzelf open.</p>
     <div class="note" style="text-align:left;margin-top:16px"><b>Tip:</b> zet de app nu op je beginscherm en open hem voortaan alleen zo. iPhone: Safari → deelknop → <b>Zet op beginscherm</b>. Android: Chrome → menu ⋮ → <b>Toevoegen aan startscherm</b>.</div>
     <button id="gAgain" class="lnk" style="margin-top:8px">Iets verkeerd ingevuld? Opnieuw aanmelden</button>`;
-  else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code staat in de WhatsApp-groep of krijg je van je trainer.</p>
+  else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code heb je van de trainer per sms gekregen.</p>
     <form id="gateF" style="margin-top:16px;text-align:left;display:grid;gap:12px"><label class="f">Voor- en achternaam<input id="gName" maxlength="60" autocomplete="name" placeholder="Bijv. Sanne de Vries" value="${esc(nm)}"></label>
     <label class="f">Geboortedatum<input id="gBirth" type="date" min="1920-01-01" max="${add(TODAY,-365*8)}" autocomplete="bday"></label>
     <label class="f">Telefoonnummer<input id="gPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="06 12345678"></label>
