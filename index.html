@@ -252,7 +252,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 .gico.wait{animation:pulse 2s ease-in-out infinite}
 .rq{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rq .t{flex:1;font-size:14px}.rq .t span{display:block;color:var(--mute);font-size:12px}
 .rq button{min-height:38px;padding:0 12px;font-size:13px;border-radius:99px}
-.av{position:relative}.av.rood::after,.av.blauw::after{content:"";position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--top)}.av.rood::after{background:#e0453f}.av.blauw::after{background:#3f78e0}
+.av,.avs{background-size:cover;background-position:center}.av{position:relative}.av.rood::after,.av.blauw::after{content:"";position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--top)}.av.rood::after{background:#e0453f}.av.blauw::after{background:#3f78e0}
 .tbadge{position:absolute;top:4px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--accI);font:800 11px/18px Montserrat,sans-serif;text-align:center}
 .save{font-size:12px;color:var(--mute);text-align:center;margin:14px 0}
 @media(max-width:420px){.hero .num{font-size:40px}.ringw{width:100px;height:100px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{gap:4px}.sub{padding-left:16px}.shop{columns:1}}
@@ -347,6 +347,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 <!-- PROFIEL -->
 <section id="profiel">
   <div class="banner" data-art="scale"><div class="bt"><h2>Profiel</h2><p>De groep ziet je naam. Je gewicht en metingen blijven privé.</p></div><div class="art"></div></div>
+  <div class="card" id="phCard" hidden><div style="display:flex;gap:16px;align-items:center"><span class="av" id="phPrev" style="width:76px;height:76px;font-size:26px">?</span><div style="flex:1;min-width:0"><b>Profielfoto</b><p class="mute small" style="margin:2px 0 10px">De groep ziet je foto in de ranglijst en bij je buddy.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn pri" style="display:inline-flex;align-items:center">Foto kiezen<input type="file" id="phIn" accept="image/*" hidden></label><button type="button" id="phDel" hidden>Verwijderen</button></div></div></div></div>
   <div class="card"><div class="grid2">
     <label class="f full">Naam<input data-p="name" type="text" maxlength="40" placeholder="Voornaam of bijnaam"></label>
     <label class="f">Geslacht<select data-p="sex"><option value="">Kies</option><option value="m">Man</option><option value="v">Vrouw</option></select></label>
@@ -480,6 +481,10 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script>
+var PH={},PHT={};try{const o=JSON.parse(localStorage.getItem('tg75ph')||'{}');PH=o.p||{};PHT=o.t||{}}catch(e){}
+function phSave(){try{localStorage.setItem('tg75ph',JSON.stringify({p:PH,t:PHT}))}catch(e){}}
+function phSt(id){const u=id&&PH[id];return u?` style="background-image:url('${u}');color:transparent"`:''}
+
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -605,7 +610,7 @@ function amt(a,u,fc){const x=a*fc;if(u==='g'||u==='ml')return Math.max(5,Math.ro
 /* ---------- weergave ---------- */
 function renderTop(){const n=diff(TODAY,S.start)+1;
   $('#topChip').innerHTML=n<1?`Nog <b>${1-n}</b> ${1-n===1?'dag':'dagen'}`:n>75?'<b>Voltooid</b>':`Dag <b>${n}</b>/75`;
-  const nm=(S.prof.name||'').trim();$('#av').textContent=nm?nm.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase():'?'}
+  const nm=(S.prof.name||'').trim();$('#av').textContent=nm?nm.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase():'?';try{phAv()}catch(e){}}
 function renderToday(){
   const d=day(sel),n=diff(sel,S.start)+1,sc=score(d);
   $('#dLabel').textContent=sel===TODAY?'Vandaag':fmt(sel);
@@ -709,7 +714,7 @@ async function renderGroup(){renderSocial();try{renderFeed()}catch(e){console.er
   $('#lb').innerHTML=rows.map((r,i)=>{const nm=r.name||(S.names[r.id]&&S.names[r.id].name)||(r.me?'Jij':'Sporter'),ini=nm.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
     let kud='';if(r.me){const rc=received();if(rc.total)kud=`<div class="kd"><span class="chip">🔥 ${rc.today} vandaag · ${rc.total} totaal ontvangen</span></div>`}
     else if(S.mode==='db'&&!S.ro){const g=S.kudos[r.id],done=g&&g.d===TODAY;kud=`<div class="kd">${['🔥','👊','💪'].map(e=>`<button class="${done&&g.e===e?'done':''}" data-kudo="${esc(r.id)}" data-e="${e}" ${done?'disabled':''} aria-label="Geef ${e}">${e}</button>`).join('')}${done?'<span class="mute small" style="align-self:center">Gegeven</span>':''}</div>`}
-    return `<li class="p${i+1}"><div class="h"><span class="pos">${i+1}</span><span class="avs">${esc(ini)}</span><span class="nm"><b>${esc(nm)}${r.me?' · jij':''}<span class="dot ${TM[r.id]||''}"></span></b><small>${r.st.wk} trainingen · ${r.mc} medailles${typeof r.prog==='number'&&r.prog?' · '+(r.prog>0?'+':'−')+kg(Math.abs(r.prog))+' kg':''}</small></span><span class="sc">${r.st.cd}<small>dagen</small></span></div>${kud}${(r.goals||[]).length?'<ul>'+r.goals.map(g=>`<li>${esc(g.t)}${g.done?' ✓':''}</li>`).join('')+'</ul>':''}</li>`}).join('');
+    return `<li class="p${i+1}"><div class="h"><span class="pos">${i+1}</span><span class="avs"${phSt(r.me?S.uid:r.id)}>${esc(ini)}</span><span class="nm"><b>${esc(nm)}${r.me?' · jij':''}<span class="dot ${TM[r.id]||''}"></span></b><small>${r.st.wk} trainingen · ${r.mc} medailles${typeof r.prog==='number'&&r.prog?' · '+(r.prog>0?'+':'−')+kg(Math.abs(r.prog))+' kg':''}</small></span><span class="sc">${r.st.cd}<small>dagen</small></span></div>${kud}${(r.goals||[]).length?'<ul>'+r.goals.map(g=>`<li>${esc(g.t)}${g.done?' ✓':''}</li>`).join('')+'</ul>':''}</li>`}).join('');
   $('#waInv').href=wa('🥊 Doe je mee met de Thaigym 75 Hard-challenge? Houd je trainingen, voeding, doelen en medailles bij in onze app: '+APP);
   let a='';if(S.mode==='local')a+='<div class="note">Geen verbinding met de groep. Je gegevens staan nu alleen op dit apparaat.</div>';
   if(S.isAdmin&&S.mode==='db')a+=accessCard();
@@ -784,7 +789,7 @@ function renderSocial(){
 function renderBuddy(){const b=S.mode==='db'&&S.soc.buddy?S.members.find(m=>m.id===S.soc.buddy):null;
   if(!b){$('#buddy').innerHTML=S.soc.buddy||S.mode!=='db'?'':`<div class="note">Kies een buddy bij <a href="#groep">‘Groep’</a> en houd elkaar scherp.</div>`;return}
   const d=(b.days||{})[TODAY]||{},sc=score(d),nm=nameOf(b),mutual=b.buddy===S.uid,miss=RULES.filter(r=>!r[1](d)).map(r=>({train:'trainen',diet:'voeding',water:'water',read:'lezen',photo:'foto'})[r[0]]);
-  $('#buddy').innerHTML=`<div class="card"><div class="bud"><span class="avs">${esc(ini(nm))}</span><div style="flex:1"><div class="mute small" style="font-weight:600">Jouw buddy${mutual?' · wederzijds 🤝':''}</div><b>${esc(nm)}</b><div class="mute small">${sc===5?'✅ Vandaag alles gehaald':sc+'/5 vandaag · nog: '+miss.join(', ')}</div></div>
+  $('#buddy').innerHTML=`<div class="card"><div class="bud"><span class="avs"${phSt(b.id)}>${esc(ini(nm))}</span><div style="flex:1"><div class="mute small" style="font-weight:600">Jouw buddy${mutual?' · wederzijds 🤝':''}</div><b>${esc(nm)}</b><div class="mute small">${sc===5?'✅ Vandaag alles gehaald':sc+'/5 vandaag · nog: '+miss.join(', ')}</div></div>
     <div class="ringw" style="width:56px;height:56px"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#303030" stroke-width="14" fill="none"/><circle cx="60" cy="60" r="50" stroke="#f5e55a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="${314.16*(1-sc/5)}"/></svg><div style="font-size:15px">${sc}/5</div></div></div>
     ${sc<5?`<a class="wa" target="_blank" rel="noopener" href="${esc(wa('Hé '+nm+'! 👊 Nog '+(5-sc)+' '+(5-sc===1?'regel':'regels')+' te gaan vandaag ('+miss.join(', ')+'). Jij kan dit! 💪 – je 75 Hard-buddy'))}" style="margin-bottom:0">${WA_SVG}Stuur een seintje</a>`:''}</div>`}
 let pendTeam='';
@@ -994,7 +999,7 @@ function accessCard(){const all=S.allMembers||[],devs=S.devs||[],C=S.contacts||{
     return `<div class="rq" style="flex-wrap:wrap">${av(d.name)}<div class="t" style="min-width:12em">${esc(d.name||'Onbekend')}<span>${bd(d.birthdate)} · ${telLinks(d.phone)}</span>${match?`<span style="color:var(--acc)">Is al lid${match.status==='no'?' (toegang ingetrokken)':''}. Waarschijnlijk een nieuwe telefoon.</span>`:''}</div>
     ${match?`<button class="pri" data-acc="link" data-id="${esc(d.uid)}" data-m="${esc(match.id)}">Koppelen</button>`:`<button class="pri" data-acc="ok" data-id="${esc(d.uid)}">Toelaten</button>`}<button data-acc="no" data-id="${esc(d.uid)}">Weigeren</button></div>`}).join(''):'<p class="mute small">Geen nieuwe aanmeldingen.</p>'}
   <details style="margin:14px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Toegelaten leden · ${okM.length}</summary><div class="in">${okM.length?okM.map(m=>{const c=C[m.id]||{},me=m.id===S.uid,a=isAdm(m.id);
-    return `<div class="rq" style="flex-wrap:wrap"><div class="t" style="min-width:12em">${esc(m.name)}${a?' · <b style="color:var(--acc)">beheerder</b>':''}${me?' · jij':''}<span>${bd(c.birthdate)}${c.phone?' · '+telLinks(c.phone):''}</span></div>${me?'':`<button data-acc="${a?'unadm':'adm'}" data-id="${esc(m.id)}">${a?'Geen beheerder meer':'Maak beheerder'}</button><button data-acc="out" data-id="${esc(m.id)}">Toegang intrekken</button>`}</div>`}).join(''):'<p class="mute small" style="margin:0">Nog niemand toegelaten.</p>'}</div></details>
+    return `<div class="rq" style="flex-wrap:wrap"><div class="t" style="min-width:12em">${esc(m.name)}${a?' · <b style="color:var(--acc)">beheerder</b>':''}${me?' · jij':''}<span>${bd(c.birthdate)}${c.phone?' · '+telLinks(c.phone):''}</span></div>${me?'':`${PH[m.id]?`<button data-acc="phdel" data-id="${esc(m.id)}">Foto verwijderen</button>`:''}<button data-acc="${a?'unadm':'adm'}" data-id="${esc(m.id)}">${a?'Geen beheerder meer':'Maak beheerder'}</button><button data-acc="out" data-id="${esc(m.id)}">Toegang intrekken</button>`}</div>`}).join(''):'<p class="mute small" style="margin:0">Nog niemand toegelaten.</p>'}</div></details>
   ${noM.length?`<details style="margin:10px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Toegang ingetrokken · ${noM.length}</summary><div class="in">${noM.map(m=>`<div class="rq"><div class="t">${esc(m.name)}<span>${bd((C[m.id]||{}).birthdate)}</span></div><button data-acc="back" data-id="${esc(m.id)}">Weer toelaten</button></div>`).join('')}</div></details>`:''}</div>`}
 $('#admin').addEventListener('click',async e=>{if(e.target.id==='codeSave'){const i=$('#codeIn');S.access={...S.access,code:i.value.trim().toUpperCase().slice(0,40)};i.value=S.access.code;try{await saveSettings();toast('<div><b>Groepscode opgeslagen</b><br><span style="font-size:14px">'+esc(S.access.code||'(leeg)')+'</span></div>',3000)}catch(err){toast('<div><b>Opslaan lukte niet</b><br><span style="font-size:14px">Probeer het opnieuw.</span></div>',3000)}return}
   const b=e.target.closest('[data-acc]');if(!b||!sb)return;const a=b.dataset.acc,id=b.dataset.id;
@@ -1005,6 +1010,7 @@ $('#admin').addEventListener('click',async e=>{if(e.target.id==='codeSave'){cons
   else if(a==='no')r=await sb.rpc('reject_device',{p_uid:id});
   else if(a==='out')r=await sb.rpc('set_member_status',{p_member:id,p_status:'no'});
   else if(a==='back')r=await sb.rpc('set_member_status',{p_member:id,p_status:'ok'});
+  else if(a==='phdel'){if(!confirm('Foto van dit lid verwijderen?')){b.disabled=false;return}r=await sb.from('member_photos').delete().eq('member_id',id);if(!r.error){delete PH[id];delete PHT[id];phSave();renderAll()}}
   else if(a==='adm'||a==='unadm')r=await sb.rpc('set_admin',{p_member:id,p_on:a==='adm'});
   if(r&&r.error)toast('<div><b>Dat lukte niet</b><br><span style="font-size:14px">Probeer het zo opnieuw.</span></div>',4000);
   else if(a==='ok'||a==='link')toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>${a==='ok'?'Toegelaten':'Gekoppeld'}</b><br><span style="font-size:14px">De app gaat bij het lid vanzelf open.</span></div>`,3000);
@@ -1157,6 +1163,23 @@ readStepsHash();
 const local=lsGet('tg75');if(local){S.me=local.me||S.me;S.goals=local.goals||S.goals;S.start=local.start||S.start;S.prof=local.prof||{};S.weights=local.weights||[];if(local.soc)S.soc=local.soc;if(local.goal&&GT[local.goal.type])S.goal=local.goal;if(local.shortcut)S.shortcut=local.shortcut;if(local.prize)S.prize=local.prize;if(local.notes)S.notes=local.notes}
 route(pendSteps!=null?'vandaag':undefined);renderGoals();renderProfForm();renderAll();
 
+/* ---------- profielfoto ---------- */
+function phAv(){const nm=(S.prof.name||'').trim(),t=nm?nm.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase():'?',u=S.uid&&PH[S.uid];
+  for(const el of [$('#av'),$('#phPrev')]){if(!el)continue;el.textContent=t;el.style.backgroundImage=u?`url('${u}')`:'';el.style.color=u?'transparent':''}
+  const c=$('#phCard');if(c)c.hidden=!(S.mode==='db'&&S.uid);const d=$('#phDel');if(d)d.hidden=!u}
+function phMake(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=240;
+    c.getContext('2d').drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(u);
+    let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>80000&&q>.35){q-=.12;d=c.toDataURL('image/jpeg',q)}ok(d)};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
+document.addEventListener('change',async e=>{if(e.target.id!=='phIn')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!sb||!S.uid)return;
+  try{const img=await phMake(f);const r=await sb.from('member_photos').upsert({member_id:S.uid,img,updated_at:new Date().toISOString()});if(r.error)throw r.error;
+    PH[S.uid]=img;PHT[S.uid]=null;phSave();renderAll();toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>Foto opgeslagen</b><br><span style="font-size:14px">De groep ziet hem binnen een minuut.</span></div>`,3000)}
+  catch(err){toast('<div><b>Foto opslaan lukte niet</b><br><span style="font-size:14px">Probeer een andere foto.</span></div>',4000)}});
+document.addEventListener('click',async e=>{if(e.target.id!=='phDel'||!sb||!S.uid)return;if(!confirm('Je profielfoto verwijderen?'))return;
+  const r=await sb.from('member_photos').delete().eq('member_id',S.uid);if(r.error){toast('<div><b>Verwijderen lukte niet</b></div>',3000);return}
+  delete PH[S.uid];delete PHT[S.uid];phSave();renderAll()});
+
 /* ---------- stappen automatisch (iPhone Opdrachten → database) ---------- */
 const SC_NAME='Thaigym';
 function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
@@ -1203,7 +1226,12 @@ async function loadGroup(force){
     S.devs=dv.data||[];S.contacts=Object.fromEntries((ct.data||[]).map(c=>[c.member_id,c]));S.adminUids=(ad.data||[]).map(a=>a.uid);if(sp.data&&document.activeElement!==$('#codeIn'))S.access.code=sp.data.code||'';
     const n=S.devs.filter(d=>d.status==='pending').length;if(n>lastPend&&n>0&&lastPend>=0)toast(`<div><b>${n} nieuwe aanmelding${n>1?'en':''}</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);
     setBadge(n);if(lastPend<0&&n)toast(`<div><b>${n} aanmelding${n>1?'en':''} wacht${n>1?'en':''} op jou</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);lastPend=n}
-  if(setChanged||myCh)renderAll();else renderGroup()}
+  let phCh=false;try{const pl=await sb.from('member_photos').select('member_id,updated_at');
+    if(!pl.error&&pl.data){const ids=new Set(pl.data.map(r=>r.member_id));for(const k of Object.keys(PH))if(!ids.has(k)){delete PH[k];delete PHT[k];phCh=true}
+      const need=pl.data.filter(r=>PHT[r.member_id]!==r.updated_at).map(r=>r.member_id);
+      if(need.length){const pi=await sb.from('member_photos').select('member_id,img,updated_at').in('member_id',need);if(!pi.error)for(const r of pi.data){PH[r.member_id]=r.img;PHT[r.member_id]=r.updated_at;phCh=true}}
+      if(phCh)phSave()}}catch(e){}
+  if(setChanged||myCh||phCh)renderAll();else renderGroup()}
 async function tick(){if(document.hidden||S.mode!=='db'||!sb)return;const was=allowed();
   try{await refreshMe();if(allowed()&&!was){await loadMine();renderGoals();renderProfForm();renderAll()}if(allowed()||S.isAdmin)await loadGroup()}catch(e){}
   renderGate()}
