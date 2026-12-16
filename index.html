@@ -715,7 +715,7 @@ async function renderGroup(){renderSocial();try{renderFeed()}catch(e){console.er
   if(S.isAdmin&&S.mode==='db')a+=accessCard();
   if(S.isAdmin)a+=`<div class="card"><h3>Beheer</h3><p class="mute small">Alleen de beheerder ziet dit. Dag 1 begint om 00.00 uur.</p><label class="f" style="margin-top:10px">Startdatum challenge<input type="date" id="startIn" value="${esc(S.start)}"></label>
   <label class="f" style="margin-top:12px">Prijs voor het winnende team<input id="prizeIn" type="text" maxlength="120" placeholder="Bijv. een gratis maand trainen of een Thaigym-shirt" value="${esc(S.prize||'')}"></label>
-  <label class="f" style="margin-top:12px">iCloud-link van de opdracht “Thaigym stappen”<input id="scIn" type="url" placeholder="https://www.icloud.com/shortcuts/…" value="${esc(S.shortcut||'')}"></label>
+  <label class="f" style="margin-top:12px">iCloud-link van de opdracht “Thaigym”<input id="scIn" type="url" placeholder="https://www.icloud.com/shortcuts/…" value="${esc(S.shortcut||'')}"></label>
   <p class="mute small" style="margin-top:6px">Maak de opdracht één keer op je eigen iPhone. Houd hem ingedrukt in Opdrachten → Deel → <b>Kopieer iCloud-link</b> en plak hem hier. Alle leden krijgen dan de knop “Opdracht toevoegen”.</p>
   <div class="grid2" style="margin-top:12px"><label class="f">Groepsdoel<select id="goalType">${Object.entries(GT).map(([k,v])=>`<option value="${k}" ${S.goal.type===k?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="f">Aantal<input id="goalTarget" type="number" min="1" value="${+S.goal.target||''}"></label></div></div>`;
   if(!$('#admin').contains(document.activeElement))$('#admin').innerHTML=a}
@@ -1158,7 +1158,7 @@ const local=lsGet('tg75');if(local){S.me=local.me||S.me;S.goals=local.goals||S.g
 route(pendSteps!=null?'vandaag':undefined);renderGoals();renderProfForm();renderAll();
 
 /* ---------- stappen automatisch (iPhone Opdrachten → database) ---------- */
-const SC_NAME='Thaigym stappen';
+const SC_NAME='Thaigym';
 function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function renderStAuto(){const el=$('#stAuto');if(!el)return;if(!isIOS()||S.mode!=='db'||!S.uid){el.innerHTML='';return}
   const link=/^https:\/\/www\.icloud\.com\/shortcuts\//.test(S.shortcut||'')?S.shortcut:'';
