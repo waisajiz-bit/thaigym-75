@@ -249,6 +249,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 .gico.wait{animation:pulse 2s ease-in-out infinite}
 .rq{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rq .t{flex:1;font-size:14px}.rq .t span{display:block;color:var(--mute);font-size:12px}
 .rq button{min-height:38px;padding:0 12px;font-size:13px;border-radius:99px}
+.tbadge{position:absolute;top:4px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--accI);font:800 11px/18px Montserrat,sans-serif;text-align:center}
 .save{font-size:12px;color:var(--mute);text-align:center;margin:14px 0}
 @media(max-width:420px){.hero .num{font-size:40px}.ringw{width:100px;height:100px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{gap:4px}.sub{padding-left:16px}.shop{columns:1}}
 </style>
@@ -931,6 +932,8 @@ async function refreshMe(){const r=await sb.rpc('whoami');if(r.error)throw r.err
 async function saveSettings(){if(S.mode!=='db')return save();
   const a=await sb.from('settings').update({data:{start:S.start,goal:S.goal,shortcut:S.shortcut||'',prize:S.prize||''}}).eq('id',1);if(a.error)throw a.error;
   const b=await sb.from('settings_private').update({code:S.access.code||''}).eq('id',1);if(b.error)throw b.error}
+const TRAINER_WA='https://wa.me/31622301467?text=';
+function setBadge(n){const a=document.querySelector('#tabs a[href="#groep"]');if(!a)return;let b=a.querySelector('.tbadge');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='tbadge';a.appendChild(b)}b.textContent=n>9?'9+':String(n);a.setAttribute('aria-label','Groep, '+n+' nieuwe aanmelding'+(n>1?'en':''))}
 const CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function renderGate(){const g=$('#gate');
   if(allowed()){gateKey='';if(!g.hidden){g.hidden=true;if(wasGated){confetti(150);toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>Je bent toegelaten!</b><br><span style="font-size:14px">Welkom in de Thaigym 75 Hard-groep.</span></div>`,5000)}}return}
@@ -941,6 +944,7 @@ function renderGate(){const g=$('#gate');
   else if(S.mode==='err')h=`<div class="gico" style="margin-top:18px">${ic('x')}</div><h2 id="gateT">Geen verbinding</h2><p>Controleer je internet en probeer het opnieuw.</p><p class="mute small" style="margin-top:8px">${esc(S.err||'')}</p><button class="pri" id="gRetry" style="width:100%;min-height:52px;margin-top:16px">Opnieuw proberen</button>`;
   else if(!gateForm&&(st==='no'||st==='ok'))h=`<div class="gico" style="margin-top:18px">${ic('x')}</div><h2 id="gateT">Geen toegang</h2><p>Je aanmelding is niet goedgekeurd, of je toegang is ingetrokken. Denk je dat dit een vergissing is? Vraag het je trainer bij Thaigym.</p><button id="gAgain" style="width:100%;margin-top:16px">Opnieuw aanmelden</button>`;
   else if(!gateForm&&st==='pending')h=`<div class="gico wait" style="margin-top:18px">${CLOCK}</div><h2 id="gateT">Bijna binnen${first?', '+first:''}!</h2><p>Je aanmelding is verstuurd. Zodra de trainer je toelaat, gaat de app vanzelf open.</p>
+    <a class="wa" href="${esc(TRAINER_WA+encodeURIComponent('Hoi! Ik heb me aangemeld voor de Thaigym 75 Hard-app. Naam: '+(nm||'')+'. Wil je me toelaten? 💪'))}" target="_blank" rel="noopener" style="margin-top:16px">${WA_SVG}Laat de trainer weten dat je je hebt aangemeld</a>
     <div class="note" style="text-align:left;margin-top:16px"><b>Tip:</b> zet de app nu op je beginscherm en open hem voortaan alleen zo. iPhone: Safari → deelknop → <b>Zet op beginscherm</b>. Android: Chrome → menu ⋮ → <b>Toevoegen aan startscherm</b>.</div>
     <button id="gAgain" class="lnk" style="margin-top:8px">Iets verkeerd ingevuld? Opnieuw aanmelden</button>`;
   else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code staat in het bericht van de trainer.</p>
@@ -1166,7 +1170,7 @@ async function loadGroup(force){
   if(S.isAdmin){const [dv,ct,ad,sp]=await Promise.all([sb.from('devices').select('uid,member_id,name,birthdate,phone,status,requested_at'),sb.from('member_contact').select('member_id,birthdate,phone'),sb.from('admins').select('uid'),sb.from('settings_private').select('code').eq('id',1).maybeSingle()]);
     S.devs=dv.data||[];S.contacts=Object.fromEntries((ct.data||[]).map(c=>[c.member_id,c]));S.adminUids=(ad.data||[]).map(a=>a.uid);if(sp.data&&document.activeElement!==$('#codeIn'))S.access.code=sp.data.code||'';
     const n=S.devs.filter(d=>d.status==='pending').length;if(n>lastPend&&n>0&&lastPend>=0)toast(`<div><b>${n} nieuwe aanmelding${n>1?'en':''}</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);
-    if(lastPend<0&&n)toast(`<div><b>${n} aanmelding${n>1?'en':''} wacht${n>1?'en':''} op jou</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);lastPend=n}
+    setBadge(n);if(lastPend<0&&n)toast(`<div><b>${n} aanmelding${n>1?'en':''} wacht${n>1?'en':''} op jou</b><br><span style="font-size:14px">Bekijk ze bij Groep → Toegang.</span></div>`,5000);lastPend=n}
   if(setChanged)renderAll();else renderGroup()}
 async function tick(){if(document.hidden||S.mode!=='db'||!sb)return;const was=allowed();
   try{await refreshMe();if(allowed()&&!was){await loadMine();renderGoals();renderProfForm();renderAll()}if(allowed()||S.isAdmin)await loadGroup()}catch(e){}
