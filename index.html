@@ -396,7 +396,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 <details><summary>Mag ik een dag later nog invullen?</summary><div class="in"><p>Ja. Gebruik de pijltjes bovenaan ‘Vandaag’ of tik op een bolletje bij ‘Je 75 dagen’. Wees wel eerlijk tegen jezelf, daar gaat deze challenge over.</p></div></details>
 <details><summary>Telt een audioboek als lezen?</summary><div class="in"><p>Nee, alleen echt lezen telt: papier of e-reader.</p></div></details>
 <details><summary>Moet ik mijn foto's of gewicht delen?</summary><div class="in"><p>Nee. Foto's sla je zelf op en je gewicht blijft privé. Alleen als je dat zelf aanzet, ziet de groep je kilo's verschil.</p></div></details>
-<details><summary>Wie ziet wat ik invul?</summary><div class="in"><p>De groep ziet je naam, je volle dagen, trainingen, medailles en de doelen die je deelt. Je gewicht, metingen, profiel en niet-gedeelde doelen ziet alleen jij. Je geboortedatum en telefoonnummer ziet alleen de trainer.</p></div></details>
+<details><summary>Wie ziet wat ik invul?</summary><div class="in"><p>De groep ziet je naam, je volle dagen, trainingen, medailles en de doelen die je deelt. Je gewicht, metingen, profiel en niet-gedeelde doelen ziet alleen jij. Je geboortedatum en telefoonnummer ziet alleen de trainer. Meer lees je in de <a href="privacy.html" style="color:var(--acc)">privacyverklaring</a>.</p></div></details>
 <details><summary>Hoe werkt het voedingsschema?</summary><div class="in"><p>Vul bij ‘Voeding’ je gegevens in. De app rekent je calorieën en eiwit, koolhydraten en vet uit en maakt een weekmenu met hoeveelheden en een boodschappenlijst. Vink af wat je gegeten hebt. Het is een richtlijn, geen medisch advies.</p></div></details>
 <details><summary>Hoe verdien ik medailles?</summary><div class="in"><p>Door volle dagen, reeksen, trainingen, stappen, lezen, sauna, voeding en je doelen. Kijk bij ‘Medailles’ hoe ver je bent per medaille.</p></div></details>
 <details><summary>Hoe zet ik de app op mijn beginscherm?</summary><div class="in"><p>iPhone: open de link in Safari, tik op de deelknop en kies ‘Zet op beginscherm’. Android met Chrome: menu ⋮ → ‘Toevoegen aan startscherm’. Samsung Internet: menu ☰ → ‘Toevoegen aan’ → ‘Startscherm’. Daarna open je de app met één tik via het icoon.</p></div></details>
@@ -409,7 +409,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
     <div class="row"><div class="t"><b>Telefoon</b><span><a href="tel:+31622301467" style="color:var(--acc)">06-22 30 14 67</a></span></div></div>
     <div class="row"><div class="t"><b>E-mail</b><span><a href="mailto:info@thaigym.nl" style="color:var(--acc)">info@thaigym.nl</a></span></div></div>
   </div>
-  <a class="site" href="https://thaigym.nl" target="_blank" rel="noopener">thaigym.nl ↗</a>
+  <a class="site" href="https://thaigym.nl" target="_blank" rel="noopener">thaigym.nl ↗</a><a class="site" href="privacy.html" style="font-size:14px;font-weight:500;color:var(--mute)">Privacyverklaring</a>
 </section>
 
 <section id="grafieken">
@@ -451,7 +451,7 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
   <div class="list" style="margin-top:14px"><ul class="lb" id="lb"></ul></div>
   <a class="wa" id="waInv" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1-1 1.7-2 1.7-3.3-.3-6-3-6.3-6.3 0-1 .7-1.8 1.7-2l.8 1.8z"/></svg>Nodig iemand uit via WhatsApp</a>
   <div id="admin"></div>
-  <a class="site" href="https://thaigym.nl" target="_blank" rel="noopener">thaigym.nl ↗</a>
+  <a class="site" href="https://thaigym.nl" target="_blank" rel="noopener">thaigym.nl ↗</a><a class="site" href="privacy.html" style="font-size:14px;font-weight:500;color:var(--mute)">Privacyverklaring</a>
 </section>
 </main>
 
@@ -964,7 +964,7 @@ function renderGate(){const g=$('#gate');
     <label class="f">Geboortedatum<input id="gBirth" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="dd-mm-jjjj"></label>
     <label class="f">Telefoonnummer<input id="gPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="06 12345678"></label>
     <label class="f">Groepscode<input id="gCode" class="codein" style="margin:0" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="CODE"></label>
-    <div class="gerr" id="gErr" aria-live="polite" style="margin:0"></div><button class="pri" type="submit" style="width:100%;min-height:52px;font-size:16px">Aanmelden</button></form>
+    <div class="gerr" id="gErr" aria-live="polite" style="margin:0"></div><button class="pri" type="submit" style="width:100%;min-height:52px;font-size:16px">Aanmelden</button><p class="mute small" style="margin:10px 0 0;text-align:center">Door je aan te melden ga je akkoord met de <a href="privacy.html" style="color:var(--acc)">privacyverklaring</a>.</p></form>
     <p class="mute small" style="margin-top:14px;text-align:center">Je geboortedatum en telefoonnummer ziet alleen de trainer. Geen code? Vraag het je trainer.</p>`;
   $('#gateIn').innerHTML=h}
 $('#gate').addEventListener('submit',async e=>{e.preventDefault();const err=$('#gErr'),btn=e.target.querySelector('button[type=submit]');
