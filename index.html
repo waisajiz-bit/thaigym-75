@@ -975,7 +975,7 @@ function accessCard(){const all=S.allMembers||[],devs=S.devs||[],C=S.contacts||{
   const isAdm=id=>devs.some(d=>d.member_id===id&&adm.includes(d.uid));
   const av=n=>`<span class="avs" style="width:36px;height:36px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font:800 12px Montserrat,sans-serif;flex:none">${esc(ini(n||'?'))}</span>`;
   return `<div class="card"><h3>Toegang</h3><p class="mute small">Alleen wie de groepscode heeft én door jou is toegelaten, komt in de app.</p>
-  <label class="f" style="margin-top:12px">Groepscode<input id="codeIn" class="codein" style="font-size:20px;min-height:50px" maxlength="40" autocomplete="off" placeholder="BIJV. THAI75" value="${esc(S.access.code||'')}"></label>
+  <label class="f" style="margin-top:12px" for="codeIn">Groepscode</label><div style="display:flex;gap:8px;margin-top:6px"><input id="codeIn" class="codein" style="font-size:20px;min-height:50px;margin:0;flex:1" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="BIJV. THAIGYM75" value="${esc(S.access.code||'')}"><button class="pri" id="codeSave" type="button">Opslaan</button></div>
   <p class="mute small">Verander je de code, dan blijft iedereen die al toegelaten is gewoon binnen.</p>
   <div class="sh" style="margin:16px 0 4px">Nieuwe aanmeldingen${pend.length?' · '+pend.length:''}</div>
   ${pend.length?pend.map(d=>{const match=all.find(m=>m.name.trim().toLowerCase()===String(d.name||'').trim().toLowerCase()&&(C[m.id]||{}).birthdate===d.birthdate);
@@ -984,7 +984,8 @@ function accessCard(){const all=S.allMembers||[],devs=S.devs||[],C=S.contacts||{
   <details style="margin:14px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Toegelaten leden · ${okM.length}</summary><div class="in">${okM.length?okM.map(m=>{const c=C[m.id]||{},me=m.id===S.uid,a=isAdm(m.id);
     return `<div class="rq" style="flex-wrap:wrap"><div class="t" style="min-width:12em">${esc(m.name)}${a?' · <b style="color:var(--acc)">beheerder</b>':''}${me?' · jij':''}<span>${bd(c.birthdate)}${c.phone?' · '+telLinks(c.phone):''}</span></div>${me?'':`<button data-acc="${a?'unadm':'adm'}" data-id="${esc(m.id)}">${a?'Geen beheerder meer':'Maak beheerder'}</button><button data-acc="out" data-id="${esc(m.id)}">Toegang intrekken</button>`}</div>`}).join(''):'<p class="mute small" style="margin:0">Nog niemand toegelaten.</p>'}</div></details>
   ${noM.length?`<details style="margin:10px 0 0;box-shadow:none;background:var(--s2)"><summary style="padding:12px 14px;font-size:14px">Toegang ingetrokken · ${noM.length}</summary><div class="in">${noM.map(m=>`<div class="rq"><div class="t">${esc(m.name)}<span>${bd((C[m.id]||{}).birthdate)}</span></div><button data-acc="back" data-id="${esc(m.id)}">Weer toelaten</button></div>`).join('')}</div></details>`:''}</div>`}
-$('#admin').addEventListener('click',async e=>{const b=e.target.closest('[data-acc]');if(!b||!sb)return;const a=b.dataset.acc,id=b.dataset.id;
+$('#admin').addEventListener('click',async e=>{if(e.target.id==='codeSave'){const i=$('#codeIn');S.access={...S.access,code:i.value.trim().toUpperCase().slice(0,40)};i.value=S.access.code;try{await saveSettings();toast('<div><b>Groepscode opgeslagen</b><br><span style="font-size:14px">'+esc(S.access.code||'(leeg)')+'</span></div>',3000)}catch(err){toast('<div><b>Opslaan lukte niet</b><br><span style="font-size:14px">Probeer het opnieuw.</span></div>',3000)}return}
+  const b=e.target.closest('[data-acc]');if(!b||!sb)return;const a=b.dataset.acc,id=b.dataset.id;
   if(a==='out'&&!confirm('Toegang intrekken? Dit lid kan de app dan niet meer openen.'))return;
   b.disabled=true;let r;
   if(a==='ok')r=await sb.rpc('approve_device',{p_uid:id});
@@ -1070,7 +1071,7 @@ function kudoClick(b){if(!b||S.ro)return;const id=b.dataset.kudo,prev=S.kudos[id
   if(prev&&prev.d===TODAY)return;S.kudos={...S.kudos,[id]:{d:TODAY,e:b.dataset.e,n:((prev&&+prev.n)||0)+1}};save();renderGroup()}
 $('#certBox').addEventListener('click',e=>{if(e.target.id==='certPrev'){certPreview=!certPreview;renderCert()}});
 $('#admin').addEventListener('change',async e=>{const id=e.target.id;
-  if(id==='codeIn'){S.access={...S.access,code:e.target.value.trim().toUpperCase().slice(0,20)};e.target.value=S.access.code;try{await saveSettings();toast('<div><b>Groepscode opgeslagen</b><br><span style="font-size:14px">'+esc(S.access.code||'(leeg)')+'</span></div>',2500)}catch(err){note('Opslaan lukte niet')}return}
+  if(id==='codeIn'){S.access={...S.access,code:e.target.value.trim().toUpperCase().slice(0,40)};e.target.value=S.access.code;try{await saveSettings();toast('<div><b>Groepscode opgeslagen</b><br><span style="font-size:14px">'+esc(S.access.code||'(leeg)')+'</span></div>',2500)}catch(err){note('Opslaan lukte niet')}return}
   if(id==='prizeIn'){S.prize=e.target.value.trim().slice(0,120);if(S.mode==='db'){try{await saveSettings()}catch(err){note('Opslaan lukte niet')}}else save();renderSocial();return}
   if(id==='scIn'){const v=e.target.value.trim();if(v&&!/^https:\/\/www\.icloud\.com\/shortcuts\//.test(v)){e.target.setCustomValidity('Plak een link die begint met https://www.icloud.com/shortcuts/');e.target.reportValidity();return}e.target.setCustomValidity('');S.shortcut=v;renderSC();
     if(S.mode==='db'){try{await saveSettings()}catch(err){note('Opslaan lukte niet')}}else save();return}
