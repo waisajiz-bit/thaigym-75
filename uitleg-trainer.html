@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zo laat je leden toe</title>
+<meta name="claude:search" content="Uitleg voor de trainer van de Thaigym 75 Hard-app: hoe de trainer beheerder wordt, hoe nieuwe leden met naam, geboortedatum, telefoonnummer en groepscode aanmelden en hoe de trainer ze toelaat, weigert of hun toegang intrekt. Vier stappen met nagemaakte telefoonschermen in geel op antraciet. Een handleiding of stappenplan voor de beheerder.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151515;--s1:#1e1e1e;--s2:#262626;--s3:#303030;--line:rgba(255,255,255,.08);--ink:#f5f5f0;--mute:#a3a39c;--acc:#f5e55a;--accI:#161616}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:Montserrat,Inter,sans-serif;line-height:1.05;margin:0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:radial-gradient(90% 120% at 80% 0%,#3a3618 0%,#1c1c1c 60%);border-bottom:1px solid var(--line);padding:44px 0 40px}
+header .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.brand{font:800 13px Montserrat,sans-serif;color:var(--acc);margin-bottom:12px}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{color:#d6d6cf;font-size:17px;max-width:34em;margin:14px 0 0}
+.flow{display:grid;gap:10px}
+.flow div{display:flex;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:600}
+.flow span{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accI);display:grid;place-items:center;font:800 15px Montserrat,sans-serif;flex:none}
+.flow small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+section.step{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+section.step:nth-of-type(even){grid-template-columns:300px minmax(0,1fr)}
+section.step:nth-of-type(even) .txt{order:2}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.who.t{background:var(--acc);color:var(--accI)}.who.l{background:var(--s3);color:var(--ink)}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin-bottom:10px}
+.txt p{color:#d6d6cf;margin:8px 0}
+.txt ol{margin:10px 0 0;padding-left:20px;color:#d6d6cf;display:grid;gap:6px}
+.txt b{color:var(--ink)}
+.tip{background:#26240f;border:1px solid rgba(245,229,90,.28);color:#efe7a6;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+/* telefoon */
+.ph{width:100%;max-width:300px;margin:0 auto;background:#0d0d0d;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2c2c2c,0 24px 60px rgba(0,0,0,.5)}
+.sc{font-size:13px;background:radial-gradient(90% 60% at 50% 20%,#3a3618 0%,#1a1a1a 60%,#111 100%);border-radius:28px;min-height:470px;padding:30px 18px 20px;display:flex;flex-direction:column;gap:10px;text-align:center;position:relative;overflow:hidden}
+.sc.app{background:var(--bg);text-align:left;padding:18px 14px}
+.sc .gb{font:800 11px Montserrat,sans-serif;color:var(--acc)}
+.sc h3{font:800 22px Montserrat,sans-serif;margin:4px 0 0}
+.sc p{font-size:13px;color:#c9c9c2;margin:0}
+.lb{font-size:11px;font-weight:600;color:var(--mute);text-align:left;margin-top:6px}
+.in{background:var(--s2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:9px 11px;font-size:14px;text-align:left}
+.in.code{font:800 20px Montserrat,sans-serif;color:var(--acc);text-align:center}
+.bt{background:var(--acc);color:var(--accI);font-weight:700;border-radius:12px;min-height:44px;display:grid;place-items:center;font-size:14px;margin-top:6px}
+.bt.g{background:var(--s2);color:var(--ink)}
+.ico{width:64px;height:64px;border-radius:50%;background:#2e2c17;display:grid;place-items:center;margin:26px auto 4px;color:var(--acc)}
+.ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h4{margin:0;font:800 15px Montserrat,sans-serif}
+.rq{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.rq .t{flex:1}.rq .t span{display:block;color:var(--mute);font-size:11px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font:800 11px Montserrat,sans-serif;flex:none}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:7px 10px;background:var(--s2)}.pill.y{background:var(--acc);color:var(--accI)}
+.hl{box-shadow:0 0 0 2px var(--acc);border-radius:99px}
+.toast{background:#f5f5f0;color:#161616;border-radius:14px;padding:10px 12px;font-size:12px;text-align:left;margin-top:auto}
+.toast b{display:block;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:auto;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--mute);text-align:center;font-weight:600}
+.tabs .on{color:var(--acc)}
+.conf{position:absolute;inset:0;pointer-events:none}
+.extra{padding:48px 0}
+.extra h2{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid b{display:block;font-family:Montserrat,sans-serif;font-size:16px;margin-bottom:4px;color:var(--acc)}
+.grid p{margin:0;color:#d6d6cf;font-size:15px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:760px){header .w,section.step,section.step:nth-of-type(even){grid-template-columns:minmax(0,1fr)}section.step:nth-of-type(even) .txt{order:0}section.step{gap:24px;padding:36px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div>
+    <div class="brand">THAIGYM · 75 HARD</div>
+    <h1>Zo laat je nieuwe leden toe</h1>
+    <p>Alleen wie de groepscode kent <b>én</b> door jou is goedgekeurd, komt in de app. Zo houd je de groep van Thaigym, en geen vreemden die de link ergens vonden. Leden hebben geen account of wachtwoord nodig.</p>
+  </div>
+  <div class="flow">
+    <div><span>1</span><p style="margin:0">Jij meldt je aan als beheerder<small>Eén keer, met de beheerderscode</small></p></div>
+    <div><span>2</span><p style="margin:0">Het lid meldt zich aan<small>Naam, geboortedatum, telefoon en groepscode</small></p></div>
+    <div><span>3</span><p style="margin:0">Jij tikt op Toelaten<small>Geel bolletje bij Groep en een WhatsApp van het lid</small></p></div>
+    <div><span>4</span><p style="margin:0">De app gaat open voor het lid<small>Vanzelf, zonder opnieuw te laden</small></p></div>
+  </div>
+</div></header>
+
+<main class="w">
+
+<section class="step">
+  <div class="txt">
+    <span class="who t">Trainer</span>
+    <h2>1. Meld je aan als beheerder</h2>
+    <ol>
+      <li>Open de link van de app op je telefoon en tik op <b>Start de challenge</b>.</li>
+      <li>Vul je naam, geboortedatum en telefoonnummer in.</li>
+      <li>Vul bij <b>Groepscode</b> de <b>beheerderscode</b> in die je per bericht hebt gekregen. Je bent meteen binnen als beheerder.</li>
+      <li>Tik onderin op <b>Groep</b> en scrol naar <b>Toegang</b>. Controleer dat de groepscode <b>THAIGYM75</b> erin staat. Een nieuwe code typ je in het vak en bewaar je met <b>Opslaan</b>.</li>
+    </ol>
+    <div class="tip">De beheerderscode is alleen voor jou. Leden krijgen de groepscode, in het bericht in de WhatsApp-groep.</div>
+  </div>
+  <div class="ph"><div class="sc app">
+    <div class="card">
+      <h4>Toegang</h4>
+      <p style="font-size:12px;color:var(--mute);margin:4px 0 0">Alleen wie de groepscode heeft én door jou is toegelaten, komt in de app.</p>
+      <div class="lb">Groepscode</div>
+      <div style="display:flex;gap:6px"><div class="in code hl" style="border-radius:10px;flex:1;font-size:16px">THAIGYM75</div><div class="bt" style="margin:0;padding:0 12px">Opslaan</div></div>
+      <p style="font-size:11px;color:var(--mute);margin-top:6px">Verander je de code, dan blijft iedereen die al toegelaten is gewoon binnen.</p>
+      <div class="lb" style="margin-top:12px">Nieuwe aanmeldingen</div>
+      <p style="font-size:12px;color:var(--mute);margin-top:4px">Geen nieuwe aanmeldingen.</p>
+    </div>
+    <div class="toast"><b>Groepscode opgeslagen</b>THAIGYM75</div>
+    <div class="tabs"><span>Vandaag</span><span>Voeding</span><span>Doelen</span><span>Medailles</span><span class="on">Groep</span></div>
+  </div></div>
+</section>
+
+<section class="step">
+  <div class="txt">
+    <span class="who l">Lid</span>
+    <h2>2. Het lid meldt zich aan</h2>
+    <p>Het lid opent de link van de app en ziet het scherm <b>Alleen voor leden</b>. Daar vult het lid zijn <b>naam</b>, <b>geboortedatum</b>, <b>telefoonnummer</b> en de <b>groepscode</b> in en tikt op <b>Aanmelden</b>.</p>
+    <p>Klopt de code, dan verschijnt het wachtscherm <b>Bijna binnen</b>, met een groene knop om jou een WhatsApp te sturen. Klopt hij niet, dan zegt de app dat meteen.</p>
+    <div class="tip">De geboortedatum en het telefoonnummer ziet alleen jij. Andere leden zien alleen de naam.</div>
+  </div>
+  <div class="ph"><div class="sc">
+    <div class="gb">THAIGYM</div>
+    <h3>Alleen voor leden</h3>
+    <p>Meld je aan met je gegevens en de groepscode. De code staat in het bericht van de trainer.</p>
+    <div class="lb">Voor- en achternaam</div><div class="in">Sanne de Vries</div>
+    <div class="lb">Geboortedatum</div><div class="in">12-03-1994</div>
+    <div class="lb">Telefoonnummer</div><div class="in">06 12 34 56 78</div>
+    <div class="lb">Groepscode</div><div class="in code" style="font-size:17px">THAIGYM75</div>
+    <div class="bt">Aanmelden</div>
+    
+  </div></div>
+</section>
+
+<section class="step">
+  <div class="txt">
+    <span class="who t">Trainer</span>
+    <h2>3. Laat het lid toe</h2>
+    <ol>
+      <li>Je ziet een <b>geel bolletje</b> met het aantal bij <b>Groep</b>. Meestal stuurt het lid je ook een WhatsApp.</li>
+      <li>Ga naar <b>Groep</b> → <b>Toegang</b> → <b>Nieuwe aanmeldingen</b>. Je ziet naam, geboortedatum en telefoonnummer.</li>
+      <li>Ken je het lid? Tik op <b>Toelaten</b>. Ken je het niet? Tik op <b>Weigeren</b>.</li>
+    </ol>
+    <div class="tip">Staat er <b>Is al lid</b> met de knop <b>Koppelen</b>? Dan heeft het lid een nieuwe telefoon of een andere browser. Tik op Koppelen en het lid ziet zijn eigen voortgang weer.</div>
+  </div>
+  <div class="ph"><div class="sc app">
+    <div class="toast" style="margin:0 0 4px"><b>2 nieuwe aanmeldingen</b>Bekijk ze bij Groep → Toegang.</div>
+    <div class="card">
+      <h4>Toegang</h4>
+      <div class="lb">Groepscode</div>
+      <div class="in code" style="font-size:16px;min-height:34px;padding:6px">THAIGYM75</div>
+      <div class="lb" style="margin-top:12px">Nieuwe aanmeldingen · 2</div>
+      <div class="rq"><span class="av">SV</span><div class="t">Sanne de Vries<span>12-03-1994 · 06 12 34 56 78</span></div><span class="pill y hl">Toelaten</span><span class="pill">Weigeren</span></div>
+      <div class="rq"><span class="av">MB</span><div class="t">Mo Bakker<span style="color:var(--acc)">Is al lid · nieuwe telefoon</span></div><span class="pill y">Koppelen</span><span class="pill">Weigeren</span></div>
+      <div class="rq" style="color:var(--mute)">Toegelaten leden · 12 ›</div>
+    </div>
+    <div class="tabs"><span>Vandaag</span><span>Voeding</span><span>Doelen</span><span>Medailles</span><span class="on">Groep <b style="background:var(--acc);color:var(--accI);border-radius:99px;padding:0 5px">2</b></span></div>
+  </div></div>
+</section>
+
+<section class="step">
+  <div class="txt">
+    <span class="who l">Lid</span>
+    <h2>4. De app gaat open</h2>
+    <p>Zodra jij op Toelaten tikt, gaat de app bij het lid <b>vanzelf open</b>, met confetti en de melding <b>Je bent toegelaten!</b>. Het lid hoeft niets opnieuw te laden.</p>
+    <p>Daarna staat het lid in de ranglijst, wordt het automatisch in de <b>Rode</b> of <b>Blauwe hoek</b> ingedeeld en kan het meteen beginnen.</p>
+    <div class="tip">Heb je iemand geweigerd? Dan ziet die persoon <b>Geen toegang</b>.</div>
+  </div>
+  <div class="ph"><div class="sc app" style="text-align:center">
+    <svg class="conf" viewBox="0 0 276 470" aria-hidden="true">
+      <g opacity=".9">
+        <rect x="30" y="40" width="9" height="5" fill="#f5e55a" transform="rotate(30 34 42)"/><rect x="220" y="60" width="9" height="5" fill="#e0453f" transform="rotate(-20 224 62)"/>
+        <rect x="120" y="24" width="9" height="5" fill="#3f78e0" transform="rotate(60 124 26)"/><circle cx="70" cy="110" r="3.5" fill="#fff"/><circle cx="200" cy="130" r="3.5" fill="#f5e55a"/>
+        <rect x="250" y="190" width="9" height="5" fill="#f5e55a" transform="rotate(45 254 192)"/><rect x="18" y="200" width="9" height="5" fill="#3f78e0" transform="rotate(-35 22 202)"/>
+        <circle cx="160" cy="80" r="3" fill="#e0453f"/><circle cx="40" cy="300" r="3" fill="#f5e55a"/><rect x="230" y="290" width="9" height="5" fill="#fff" transform="rotate(20 234 292)"/>
+      </g>
+    </svg>
+    <div class="ico" style="background:var(--acc);color:var(--accI)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-width="3"/></svg></div>
+    <h3 style="font:800 22px Montserrat,sans-serif;margin:6px 0 0">Dag 1 /75</h3>
+    <p style="font-size:13px;color:var(--mute)">Welkom, Sanne</p>
+    <div class="card" style="text-align:left;margin-top:14px;font-size:13px;color:#d6d6cf">De vijf regels · Voeding · Doelen · Medailles · Groep</div>
+    <div class="toast"><b>Je bent toegelaten!</b>Welkom in de Thaigym 75 Hard-groep.</div>
+    <div class="tabs"><span class="on">Vandaag</span><span>Voeding</span><span>Doelen</span><span>Medailles</span><span>Groep</span></div>
+  </div></div>
+</section>
+
+<section class="extra">
+  <h2>Handig om te weten</h2>
+  <div class="grid">
+    <div><b>Iemand eruit halen</b><p>Groep → Toegang → open <b>Toegelaten leden</b> en tik bij de naam op <b>Toegang intrekken</b>. Die persoon ziet dan direct “Geen toegang”.</p></div>
+    <div><b>Code veranderen</b><p>Typ een nieuwe code in het vak en tik op <b>Opslaan</b>. Wie al binnen is, blijft binnen. Alleen nieuwe aanmeldingen hebben de nieuwe code nodig.</p></div>
+    <div><b>Per ongeluk ingetrokken?</b><p>Open <b>Toegang ingetrokken</b> en tik op <b>Weer toelaten</b>. Per ongeluk geweigerd? Laat het lid zich opnieuw aanmelden.</p></div>
+    <div><b>Nog een beheerder</b><p>Open <b>Toegelaten leden</b> en tik bij de naam op <b>Maak beheerder</b>. Die persoon ziet dan ook het blok Toegang.</p></div>
+    <div><b>Ongepaste profielfoto</b><p>Open <b>Toegelaten leden</b> en tik bij de naam op <b>Foto verwijderen</b>.</p></div>
+    <div><b>Wie ziet het blok Toegang?</b><p>Alleen beheerders. Leden zien het nooit.</p></div>
+  </div>
+</section>
+</main>
+<footer>Thaigym Zoetermeer · 75 Hard-app · de namen en gegevens in de voorbeeldschermen zijn verzonnen</footer>
+</body>
+</html>
