@@ -949,16 +949,16 @@ function renderGate(){const g=$('#gate');
     <button id="gAgain" class="lnk" style="margin-top:8px">Iets verkeerd ingevuld? Opnieuw aanmelden</button>`;
   else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code staat in het bericht van de trainer.</p>
     <form id="gateF" style="margin-top:16px;text-align:left;display:grid;gap:12px"><label class="f">Voor- en achternaam<input id="gName" maxlength="60" autocomplete="name" placeholder="Bijv. Sanne de Vries" value="${esc(nm)}"></label>
-    <label class="f">Geboortedatum<input id="gBirth" type="date" min="1920-01-01" max="${add(TODAY,-365*8)}" autocomplete="bday"></label>
+    <label class="f">Geboortedatum<input id="gBirth" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="dd-mm-jjjj"></label>
     <label class="f">Telefoonnummer<input id="gPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="06 12345678"></label>
     <label class="f">Groepscode<input id="gCode" class="codein" style="margin:0" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="CODE"></label>
     <div class="gerr" id="gErr" aria-live="polite" style="margin:0"></div><button class="pri" type="submit" style="width:100%;min-height:52px;font-size:16px">Aanmelden</button></form>
     <p class="mute small" style="margin-top:14px;text-align:center">Je geboortedatum en telefoonnummer ziet alleen de trainer. Geen code? Vraag het je trainer.</p>`;
   $('#gateIn').innerHTML=h}
 $('#gate').addEventListener('submit',async e=>{e.preventDefault();const err=$('#gErr'),btn=e.target.querySelector('button[type=submit]');
-  const name=$('#gName').value.trim().replace(/\s+/g,' '),birth=$('#gBirth').value,phone=$('#gPhone').value.trim(),code=$('#gCode').value.trim();
+  const name=$('#gName').value.trim().replace(/\s+/g,' '),birth=parseBirth($('#gBirth').value),phone=$('#gPhone').value.trim(),code=$('#gCode').value.trim();
   if(name.length<3||!name.includes(' ')){err.textContent='Vul je voor- én achternaam in.';$('#gName').focus();return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)){err.textContent='Vul je geboortedatum in.';$('#gBirth').focus();return}
+  if(!birth){err.textContent='Vul je geboortedatum in als dag-maand-jaar, bijvoorbeeld 06-09-1986.';$('#gBirth').focus();return}
   if(phone.replace(/[^0-9]/g,'').length<10){err.textContent='Vul je telefoonnummer in, bijvoorbeeld 06 12345678.';$('#gPhone').focus();return}
   if(!code){err.textContent='Vul de groepscode in.';$('#gCode').focus();return}
   btn.disabled=true;btn.textContent='Bezig…';
@@ -968,7 +968,10 @@ $('#gate').addEventListener('submit',async e=>{e.preventDefault();const err=$('#
   S.prof.name=name;gateForm=false;try{await refreshMe()}catch(x){}
   if(allowed()){try{await loadMine();await loadGroup()}catch(x){}renderGoals();renderProfForm();renderAll()}
   gateKey='';renderGate()});
-$('#gate').addEventListener('input',()=>{const x=$('#gErr');if(x)x.textContent=''});
+$('#gate').addEventListener('input',e=>{const x=$('#gErr');if(x)x.textContent='';
+  if(e.target.id==='gBirth'&&!(e.inputType||'').startsWith('delete')){const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>4?d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4):d.length>2?d.slice(0,2)+'-'+d.slice(2):d}});
+function parseBirth(v){const m=String(v||'').trim().match(/^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{4})$/);if(!m)return '';const d=+m[1],mo=+m[2],y=+m[3],dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d||y<1920)return '';const iso=y+'-'+pad(mo)+'-'+pad(d);return iso>add(TODAY,-365*8)?'':iso}
 $('#gate').addEventListener('click',e=>{if(e.target.id==='gAgain'){gateForm=true;gateKey='';renderGate()}if(e.target.id==='gRetry')location.reload()});
 function waNum(p){let n=String(p||'').replace(/[^0-9+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='31'+n.slice(1);return n}
 function telLinks(p){return p?`${esc(p)} · <a href="https://wa.me/${esc(waNum(p))}" target="_blank" rel="noopener" style="color:var(--acc)">WhatsApp</a>`:''}
