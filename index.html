@@ -242,8 +242,8 @@ nav.tabs a[aria-current] svg{filter:drop-shadow(0 0 8px rgba(245,229,90,.45))}
 .gch button b{font:800 18px Montserrat,sans-serif;color:var(--acc)}.gch button span{font-size:14px;color:#d4d4cd;font-weight:500}.gch button:hover{border-color:var(--acc)}
 .lnk{min-height:0;padding:0 0 0 6px;background:none;color:var(--acc);font-size:13px;font-weight:700;text-decoration:underline}
 .shr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.shr .wa{flex:1 1 180px;margin:0;font-size:15px;min-height:46px}.shr button{flex:1 1 140px;font-size:14px}
-#gate{position:fixed;inset:0;z-index:49;background:radial-gradient(90% 60% at 50% 25%,#3a3618 0%,#1a1a1a 60%,#111 100%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
-#gate[hidden]{display:none}.gbox{width:100%;max-width:380px;text-align:center;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+#gate{position:fixed;inset:0;z-index:49;background:radial-gradient(90% 60% at 50% 25%,#3a3618 0%,#1a1a1a 60%,#111 100%);display:flex;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}
+#gate[hidden]{display:none}#gate>.gbox{margin:auto}.gbox{width:100%;max-width:380px;text-align:center;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 .gbrand{font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:var(--acc)}
 #gate h2{margin:12px 0 6px}#gate p{color:#c9c9c2;font-size:15px}
 .codein{font:800 26px Montserrat,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;color:var(--acc);min-height:60px;margin:16px 0 10px}
@@ -946,6 +946,11 @@ async function saveSettings(){if(S.mode!=='db')return save();
 
 function setBadge(n){const a=document.querySelector('#tabs a[href="#groep"]');if(!a)return;let b=a.querySelector('.tbadge');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='tbadge';a.appendChild(b)}b.textContent=n>9?'9+':String(n);a.setAttribute('aria-label','Groep, '+n+' nieuwe aanmelding'+(n>1?'en':''))}
 const CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const HOW_IOS='Safari → deelknop → <b>Zet op beginscherm</b>',HOW_AND='Chrome: menu ⋮ → <b>Toevoegen aan startscherm</b>. Samsung Internet: menu ☰ → <b>Toevoegen aan</b> → <b>Startscherm</b>';
+function gateTip(pend){if(isApp())return '';const box=t=>`<div class="note" style="text-align:left;margin-top:16px">${t}</div>`;
+  if(pend)return isIOS()?box('<b>Let op:</b> zet je de app later op je beginscherm, dan meld je je daar nog één keer aan. De trainer koppelt je dan aan je eigen gegevens.'):box(`<b>Tip:</b> zet de app nu op je beginscherm en open hem voortaan alleen zo. ${HOW_AND}.`);
+  return box(`<b>Zet de app eerst op je beginscherm</b>, open hem daar en meld je dan pas aan. Zo hoef je het maar één keer te doen.<br><br>${isIOS()?HOW_IOS:/Android/.test(navigator.userAgent)?HOW_AND:'iPhone: '+HOW_IOS+'. Android: '+HOW_AND}.`)}
 function renderGate(){const g=$('#gate');
   if(allowed()){gateKey='';if(!g.hidden){g.hidden=true;if(wasGated&&S.uid&&!localStorage.getItem('tg75welcome_'+S.uid)){try{localStorage.setItem('tg75welcome_'+S.uid,'1')}catch(e){}confetti(150);toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>Je bent toegelaten!</b><br><span style="font-size:14px">Welkom in de Thaigym 75 Hard-groep.</span></div>`,5000)}}return}
   if(S.mode!=='init'&&S.mode!=='err')wasGated=true;g.hidden=false;const st=S.dev&&S.dev.status,key=[S.mode,st,gateForm,S.err||''].join('|');if(key===gateKey)return;gateKey=key;
@@ -956,9 +961,9 @@ function renderGate(){const g=$('#gate');
   else if(!gateForm&&(st==='no'||st==='ok'))h=`<div class="gico" style="margin-top:18px">${ic('x')}</div><h2 id="gateT">Geen toegang</h2><p>Je aanmelding is niet goedgekeurd, of je toegang is ingetrokken. Denk je dat dit een vergissing is? Vraag het je trainer bij Thaigym.</p><button id="gAgain" style="width:100%;margin-top:16px">Opnieuw aanmelden</button>`;
   else if(!gateForm&&st==='pending')h=`<div class="gico wait" style="margin-top:18px">${CLOCK}</div><h2 id="gateT">Bijna binnen${first?', '+first:''}!</h2><p>Je aanmelding is verstuurd. Zodra de trainer je toelaat, gaat de app vanzelf open.</p>
     <a class="wa" href="${esc(TRAINER_WA+encodeURIComponent('Hoi! Ik heb me aangemeld voor de Thaigym 75 Hard-app. Naam: '+(nm||'')+'. Wil je me toelaten? 💪'))}" target="_blank" rel="noopener" style="margin-top:16px">${WA_SVG}Laat de trainer weten dat je je hebt aangemeld</a>
-    <div class="note" style="text-align:left;margin-top:16px"><b>Tip:</b> zet de app nu op je beginscherm en open hem voortaan alleen zo. iPhone: Safari → deelknop → <b>Zet op beginscherm</b>. Android met Chrome: menu ⋮ → <b>Toevoegen aan startscherm</b>. Samsung Internet: menu ☰ → <b>Toevoegen aan</b> → <b>Startscherm</b>.</div>
+    ${gateTip(true)}
     <button id="gAgain" class="lnk" style="margin-top:8px">Iets verkeerd ingevuld? Opnieuw aanmelden</button>`;
-  else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code staat in het bericht van de trainer.</p>
+  else h=`<h2 id="gateT">Alleen voor leden</h2><p>Meld je aan met je gegevens en de groepscode. De code staat in het bericht van de trainer.</p>${gateTip(false)}
     <form id="gateF" style="margin-top:16px;text-align:left;display:grid;gap:12px"><label class="f">Voor- en achternaam<input id="gName" maxlength="60" autocomplete="name" placeholder="Bijv. Sanne de Vries" value="${esc(nm)}"></label>
     <label class="f">Geboortedatum<input id="gBirth" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="dd-mm-jjjj"></label>
     <label class="f">Telefoonnummer<input id="gPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="06 12345678"></label>
