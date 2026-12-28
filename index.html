@@ -947,8 +947,8 @@ async function saveSettings(){if(S.mode!=='db')return save();
 function setBadge(n){const a=document.querySelector('#tabs a[href="#groep"]');if(!a)return;let b=a.querySelector('.tbadge');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='tbadge';a.appendChild(b)}b.textContent=n>9?'9+':String(n);a.setAttribute('aria-label','Groep, '+n+' nieuwe aanmelding'+(n>1?'en':''))}
 const CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function renderGate(){const g=$('#gate');
-  if(allowed()){gateKey='';if(!g.hidden){g.hidden=true;if(wasGated){confetti(150);toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>Je bent toegelaten!</b><br><span style="font-size:14px">Welkom in de Thaigym 75 Hard-groep.</span></div>`,5000)}}return}
-  wasGated=true;g.hidden=false;const st=S.dev&&S.dev.status,key=[S.mode,st,gateForm,S.err||''].join('|');if(key===gateKey)return;gateKey=key;
+  if(allowed()){gateKey='';if(!g.hidden){g.hidden=true;if(wasGated&&S.uid&&!localStorage.getItem('tg75welcome_'+S.uid)){try{localStorage.setItem('tg75welcome_'+S.uid,'1')}catch(e){}confetti(150);toast(`<div class="ck on" style="width:44px;height:44px">${ic('check')}</div><div><b>Je bent toegelaten!</b><br><span style="font-size:14px">Welkom in de Thaigym 75 Hard-groep.</span></div>`,5000)}}return}
+  if(S.mode!=='init'&&S.mode!=='err')wasGated=true;g.hidden=false;const st=S.dev&&S.dev.status,key=[S.mode,st,gateForm,S.err||''].join('|');if(key===gateKey)return;gateKey=key;
   const nm=(S.prof.name||(S.dev&&S.dev.name)||'').trim(),first=esc(nm.split(' ')[0]||'');
   let h;
   if(S.mode==='init')h=`<div class="gico wait" style="margin-top:18px">${CLOCK}</div><h2 id="gateT">Even geduld…</h2><p>We maken verbinding met de groep.</p>`;
