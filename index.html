@@ -549,7 +549,7 @@ const RULES=[['train',trainOk],['diet',d=>!!d.diet],['water',waterOk],['read',re
 const score=d=>RULES.filter(r=>r[1](d)).length;
 function stats(days,start){
   let wk=0,out=0,sp={},cd=0,run=0,ls=0,st10=0,steps=0,pg=0,mf=0,sa=0;
-  for(const k in days){const d=days[k];const n=+d.steps||0;steps+=n;if(n>=10000)st10++;pg+=+d.pages||0;if(d.mf)mf++;if(d.sauna)sa++;
+  for(const k in days){if(k<start)continue;const d=days[k];const n=+d.steps||0;steps+=n;if(n>=10000)st10++;pg+=+d.pages||0;if(d.mf)mf++;if(d.sauna)sa++;
     for(const w of d.w||[]){wk++;if(w.o)out++;sp[w.s]=(sp[w.s]||0)+1}}
   for(let i=0;i<75;i++){const s=add(start,i);if(s>TODAY)break;const d=days[s];if(d&&score(d)===5){cd++;run++;ls=Math.max(ls,run)}else run=0}
   return {wk,out,sp,cd,ls,ns:Object.keys(sp).length,st10,steps,pg,mf,sa};
@@ -1040,7 +1040,7 @@ async function flush(){
   if(!allowed()||!sb){return}
   if(busy){again=true;return}busy=true;const [gs,gd]=goalCounts();
   try{
-    const row={pub:{days:S.me.days,goals:S.goals.filter(g=>g.share&&g.t.trim()).map(g=>({t:g.t.slice(0,300),done:!!g.done})),gs,gd,prog:S.prof.share?wtInfo().delta:null,kudos:S.kudos,team:S.soc.team||'',buddy:S.soc.buddy||'',updated:Date.now()}};
+    const row={pub:{days:TODAY>=S.start?Object.fromEntries(Object.entries(S.me.days||{}).filter(([k])=>k>=S.start)):S.me.days,goals:S.goals.filter(g=>g.share&&g.t.trim()).map(g=>({t:g.t.slice(0,300),done:!!g.done})),gs,gd,prog:S.prof.share?wtInfo().delta:null,kudos:S.kudos,team:S.soc.team||'',buddy:S.soc.buddy||'',updated:Date.now()}};
     const nm=(S.prof.name||'').trim().slice(0,40);if(nm.length>=2)row.name=nm;
     const a=await sb.from('members').update(row).eq('id',S.uid);if(a.error)throw a.error;
     const b=await sb.from('member_private').update({data:{list:S.goals,prof:S.prof,weights:S.weights,notes:S.notes||{}}}).eq('member_id',S.uid);if(b.error)throw b.error;
